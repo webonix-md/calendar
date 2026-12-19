@@ -91,7 +91,15 @@ body { position: relative; min-height: 100vh; }
   padding: 9px 16px; border-radius: 99px; white-space: nowrap; transition: transform .15s;
 }
 .preview-bar__btn:hover { transform: translateY(-1px); }
-@media (max-width: 599px) { .preview-bar__btn { width: 100%; text-align: center; } }
+.preview-bar__short { display: none; }
+/* На телефоне — одна строка, при прокрутке уезжает вместе со страницей и не закрывает фото */
+@media (max-width: 599px) {
+  .preview-bar { position: static; padding: 6px 0; box-shadow: none; }
+  .preview-bar__inner { flex-wrap: nowrap; }
+  .preview-bar__more { display: none; }
+  .preview-bar__short { display: inline; }
+  .preview-bar__btn { font-size: 14px; padding: 12px 14px; line-height: 20px; }
+}
 
 .h2 { font: 600 clamp(22px, 3vw, 30px)/1.15 var(--head); letter-spacing: -.02em; margin: 0 0 20px; }
 

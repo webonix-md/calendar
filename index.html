@@ -17,7 +17,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='23' rx='6' fill='%23E86A4E'/%3E%3Crect x='3' y='6' width='26' height='8' rx='4' fill='%23C2492F'/%3E%3Ccircle cx='16' cy='21' r='4' fill='%23FBF6EE'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/Unbounded-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Manrope-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -34,8 +34,8 @@
 
   <div class="preview-bar" id="preview-bar" hidden>
     <div class="wrap preview-bar__inner">
-      <span>Вы смотрите <b id="preview-date"></b> — так будет выглядеть главная в этот день</span>
-      <a class="preview-bar__btn" href="./">← Вернуться к сегодня</a>
+      <span><span class="preview-bar__more">Вы смотрите </span><b id="preview-date"></b><span class="preview-bar__more"> — так будет выглядеть главная в этот день</span></span>
+      <a class="preview-bar__btn" href="./">← <span class="preview-bar__more">Вернуться к сегодня</span><span class="preview-bar__short">К сегодня</span></a>
     </div>
   </div>
 
