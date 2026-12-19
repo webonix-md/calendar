@@ -22,6 +22,9 @@
   Только для type: "memory":
   kind:      "passing" — день памяти, "birth" — день рождения ушедшего человека
   years:     годы жизни для подписи, например "1938 — 2015"
+  video:     "video/valera.mp4" — видео рядом с фото, включается по нажатию. Обложка — картинка
+             с тем же именем: video/valera.jpg
+  videoText: подпись под видео
 */
 
 window.SITE = {
@@ -31,7 +34,6 @@ window.SITE = {
 window.FAMILY = [
   // ——— Дни рождения ———
   { type: "birthday", name: "Людмила", date: "--03-05", photo: ["photos/liuda.jpg","photos/liuda2.jpg","photos/liuda3.jpg","photos/liuda4.jpg"], relation: "", hideAge: true, greeting: "Счастья, здоровья и исполнения желаний! Мы тебя очень любим." },
-  { type: "birthday", name: "Валерий", date: "--03-08", photo: ["photos/valera4.jpg","photos/valera3.jpg","photos/valera5.jpg","photos/valera6.jpg","photos/valera2.jpg","photos/valera8.jpg","photos/valera7.jpg"], relation: "", hideAge: true, greeting: "Крепкого здоровья, сил и удачи во всех делах! Пусть всё задуманное получается, а рядом всегда будут родные люди. Мы тебя очень любим!" },
   { type: "birthday", name: "Диана", date: "--03-21", photo: ["photos/diana.jpg","photos/diana2.jpg"], relation: "", hideAge: true, greeting: "Счастья, здоровья и исполнения желаний! Мы тебя очень любим." },
   { type: "birthday", name: "Лена", date: "--03-30", photo: ["photos/lena.jpg","photos/lena2.jpg","photos/lena3.jpg"], relation: "", hideAge: true, greeting: "Счастья, здоровья и исполнения желаний! Мы тебя очень любим." },
   { type: "birthday", name: "Анжела", date: "--04-02", photo: ["photos/angela2.jpg","photos/angela.jpg","photos/angela3.jpg"], relation: "", hideAge: true, greeting: "Счастья, здоровья и исполнения желаний! Мы тебя очень любим." },
@@ -82,6 +84,8 @@ window.FAMILY = [
   // ——— Памятные даты ———
   { type: "memory", kind: "birth", name: "Дедушка Илья", date: "1940-04-28", photo: "photos/papa.jpg", years: "1940 — 2000" },
   { type: "memory", kind: "birth", name: "Дедушка Костя", date: "1949-11-14", photo: "photos/konstantin.jpg", years: "1949 — 2024" },
+  { type: "memory", kind: "birth", name: "Валерий", date: "--03-08", photo: ["photos/valera4.jpg","photos/valera3.jpg","photos/valera5.jpg","photos/valera6.jpg","photos/valera2.jpg","photos/valera8.jpg","photos/valera7.jpg"], video: "video/valera.mp4", videoText: "Последняя публикация Валерия в фэйсбуке — о счастье" },
+  { type: "memory", kind: "passing", name: "Валерий", date: "2026-12-14", photo: ["photos/valera4.jpg","photos/valera3.jpg","photos/valera5.jpg","photos/valera6.jpg","photos/valera2.jpg","photos/valera8.jpg","photos/valera7.jpg"], video: "video/valera.mp4", videoText: "Последняя публикация Валерия — о счастье" },
   
 ];
 

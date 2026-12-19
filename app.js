@@ -19,6 +19,7 @@
   var params = new URLSearchParams(location.search);
   var now = new Date();
   var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var realToday = today; // настоящее сегодня, даже когда открыт просмотр другого дня
   var preview = /^(\d{4})-(\d{2})-(\d{2})$/.exec(params.get("date") || "");
   if (preview) {
     today = new Date(+preview[1], +preview[2] - 1, +preview[3]);
@@ -201,6 +202,32 @@
 
   var CANDLE = '<svg class="candle" viewBox="0 0 40 72" aria-hidden="true"><path class="candle__flame" d="M20 4c5 8 8 12 8 17a8 8 0 0 1-16 0c0-5 3-9 8-17z"/><rect x="11" y="32" width="18" height="38" rx="3"/><path d="M20 29v4" stroke-width="2" stroke-linecap="round"/></svg>';
 
+  // ——— Видео рядом с фото (поле video) ———
+  function cardVideo(e) {
+    if (!e.video) return "";
+    var poster = String(e.video).replace(/\.[a-z0-9]+$/i, ".jpg");
+    return (
+      '<figure class="card__video">' +
+        '<div class="clip">' +
+          '<video src="' + esc(e.video) + '" poster="' + esc(poster) + '" preload="none" playsinline></video>' +
+          '<button class="clip__play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Смотреть</button>' +
+        "</div>" +
+        (e.videoText ? "<figcaption>" + esc(e.videoText) + "</figcaption>" : "") +
+      "</figure>"
+    );
+  }
+  // Запуск только по нажатию, со звуком; в конце возвращается обложка
+  document.getElementById("hero").addEventListener("click", function (ev) {
+    var btn = ev.target.closest(".clip__play");
+    if (!btn) return;
+    var v = btn.parentNode.querySelector("video");
+    btn.hidden = true;
+    v.controls = true;
+    v.onended = function () { v.controls = false; v.load(); btn.hidden = false; };
+    var p = v.play();
+    if (p) p.catch(function () { v.controls = false; btn.hidden = false; });
+  });
+
   // ——— Главный блок ———
   function card(e, occ, isToday) {
     var n = countFor(e, occ);
@@ -221,8 +248,9 @@
     }
 
     return (
-      '<article class="card card--' + e.type + '">' +
+      '<article class="card card--' + e.type + (e.video ? " card--video" : "") + '">' +
         '<div class="card__photo">' + avatar(e, "ava--xl") + (e.type === "memory" ? CANDLE : "") + "</div>" +
+        cardVideo(e) +
         '<div class="card__body">' +
           '<div class="eyebrow">' + esc(eyebrow) + "</div>" +
           '<h1 class="card__name">' + esc(e.name) + "</h1>" +
@@ -429,8 +457,8 @@
     var auto = setTimeout(go, 4500);
   }
 
-  // День рождения ушедшего не анонсируем заранее (ни «ближайшим», ни в «Скоро») — только в сам день; в календаре он есть
-  function onlyOnTheDay(e) { return e.type === "memory" && e.kind === "birth"; }
+  // Памятные даты (день рождения ушедшего и день памяти) не анонсируем заранее (ни «ближайшим», ни в «Скоро») — только в сам день; в календаре он есть
+  function onlyOnTheDay(e) { return e.type === "memory"; }
 
   function sortedUpcoming() {
     return events
@@ -489,7 +517,10 @@
     var html = "";
     for (var m = 0; m < 12; m++) {
       var items = events
-        .map(function (e) { return { e: e, occ: occurrence(e, y) }; })
+        .map(function (e) {
+          // Прошедшие даты показываем уже следующим годом
+          return { e: e, occ: nextOccurrence(e, realToday), here: occurrence(e, y) };
+        })
         .filter(function (u) { return u.occ.getMonth() === m; })
         .sort(function (a, b) { return a.occ - b.occ || ORDER[a.e.type] - ORDER[b.e.type]; });
       var cur = m === today.getMonth();
@@ -498,7 +529,7 @@
           '<h3 class="month__name">' + MONTHS[m] + (cur ? " <em>сейчас</em>" : "") + "</h3>" +
           (items.length
             ? '<ul class="month__list">' + items.map(function (u) {
-                var d = daysBetween(today, u.occ);
+                var d = daysBetween(today, u.here);
                 var state = d === 0 ? " is-today" : d < 0 ? " is-past" : "";
                 return (
                   '<li class="mday mday--' + u.e.type + state + '">' +
