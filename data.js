@@ -25,6 +25,8 @@
   video:     "video/valera.mp4" — видео рядом с фото, включается по нажатию. Обложка — картинка
              с тем же именем: video/valera.jpg
   videoText: подпись под видео
+  color:     true — оставить фото цветными (обычно в памятных датах они чёрно-белые)
+  candle:    false — не показывать свечу на фото
 */
 
 window.SITE = {
@@ -84,8 +86,8 @@ window.FAMILY = [
   // ——— Памятные даты ———
   { type: "memory", kind: "birth", name: "Дедушка Илья", date: "1940-04-28", photo: "photos/papa.jpg", years: "1940 — 2000" },
   { type: "memory", kind: "birth", name: "Дедушка Костя", date: "1949-11-14", photo: "photos/konstantin.jpg", years: "1949 — 2024" },
-  { type: "memory", kind: "birth", name: "Валерий", date: "--03-08", photo: ["photos/valera4.jpg","photos/valera3.jpg","photos/valera5.jpg","photos/valera6.jpg","photos/valera2.jpg","photos/valera8.jpg","photos/valera7.jpg"], video: "video/valera.mp4", videoText: "Последняя публикация Валерия в фэйсбуке — о счастье" },
-  { type: "memory", kind: "passing", name: "Валерий", date: "2026-12-14", photo: ["photos/valera4.jpg","photos/valera3.jpg","photos/valera5.jpg","photos/valera6.jpg","photos/valera2.jpg","photos/valera8.jpg","photos/valera7.jpg"], video: "video/valera.mp4", videoText: "Последняя публикация Валерия — о счастье" },
+  { type: "memory", kind: "birth", name: "Валерий", date: "--03-08", color: true, candle: false, photo: ["photos/valera4.jpg","photos/valera3.jpg","photos/valera5.jpg","photos/valera6.jpg","photos/valera2.jpg","photos/valera8.jpg","photos/valera7.jpg"], video: "video/valera.mp4", videoText: "Последняя публикация Валерия в фэйсбуке — о счастье" },
+  { type: "memory", kind: "passing", name: "Валерий", date: "2026-12-14", color: true, candle: false, photo: ["photos/valera4.jpg","photos/valera3.jpg","photos/valera5.jpg","photos/valera6.jpg","photos/valera2.jpg","photos/valera8.jpg","photos/valera7.jpg"], video: "video/valera.mp4", videoText: "Последняя публикация Валерия в фэйсбуке — о счастье" },
   
 ];
 

@@ -217,7 +217,7 @@ body { position: relative; min-height: 100vh; }
 .ava--xl img { transition: opacity 1.2s ease; }
 .ava--xl img.is-off { opacity: 0; }
 .ava--memory { background: linear-gradient(140deg, #BEBCCB, #8E8BA2); }
-.ava--memory img { filter: grayscale(1) contrast(.95); }
+.ava--memory:not(.ava--color) img { filter: grayscale(1) contrast(.95); }
 .ava--sm { width: 28px; height: 28px; font-size: 11px; }
 .ava--md { width: 48px; height: 48px; font-size: 17px; }
 .ava--xl {

@@ -144,7 +144,7 @@
     var img = first
       ? '<img src="' + esc(first) + '" alt="" loading="lazy" onerror="this.remove()">'
       : "";
-    return '<span class="ava ava--' + e.type + " " + (cls || "") + '"' + style + ' data-id="' + e.id + '">' + ini + img + "</span>";
+    return '<span class="ava ava--' + e.type + (e.color ? " ava--color " : " ") + (cls || "") + '"' + style + ' data-id="' + e.id + '">' + ini + img + "</span>";
   }
 
   // ——— Смена фото в большой карточке ———
@@ -249,7 +249,7 @@
 
     return (
       '<article class="card card--' + e.type + (e.video ? " card--video" : "") + '">' +
-        '<div class="card__photo">' + avatar(e, "ava--xl") + (e.type === "memory" ? CANDLE : "") + "</div>" +
+        '<div class="card__photo">' + avatar(e, "ava--xl") + (e.type === "memory" && e.candle !== false ? CANDLE : "") + "</div>" +
         cardVideo(e) +
         '<div class="card__body">' +
           '<div class="eyebrow">' + esc(eyebrow) + "</div>" +
